@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HeartGuard</string>
+    <string name="health_connect_not_installed">Health Connect is not installed. Please install it from the Play Store.</string>
+    <string name="permissions_required">Health Connect permissions are required to sync your health data.</string>
+    <string name="sync_success">Health data synced successfully!</string>
+    <string name="sync_failed">Failed to sync health data. Please try again.</string>
+    <string name="auto_sync_enabled">Auto-sync enabled. Your health data will sync every 15 minutes.</string>
+</resources>

@@ -1,0 +1,50 @@
+service: heartguard-backend
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-1
+  stage: production
+  memorySize: 512
+  timeout: 30
+  environment:
+    JWT_SECRET: ${env:JWT_SECRET}
+    ML_SERVICE_URL: ${env:ML_SERVICE_URL}
+    FRONTEND_URL: https://production.d2gvxpy6hrg8he.amplifyapp.com
+    DYNAMODB_USERS_TABLE: heartguard-users
+    DYNAMODB_HEALTH_TABLE: heartguard-health-data
+    DYNAMODB_PREDICTIONS_TABLE: heartguard-predictions
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - dynamodb:Query
+            - dynamodb:Scan
+            - dynamodb:GetItem
+            - dynamodb:PutItem
+            - dynamodb:UpdateItem
+            - dynamodb:DeleteItem
+          Resource:
+            - arn:aws:dynamodb:us-east-1:*:table/heartguard-users
+            - arn:aws:dynamodb:us-east-1:*:table/heartguard-users/index/*
+            - arn:aws:dynamodb:us-east-1:*:table/heartguard-health-data
+            - arn:aws:dynamodb:us-east-1:*:table/heartguard-health-data/index/*
+            - arn:aws:dynamodb:us-east-1:*:table/heartguard-predictions
+            - arn:aws:dynamodb:us-east-1:*:table/heartguard-predictions/index/*
+
+functions:
+  api:
+    handler: lambda.handler
+    events:
+      - http:
+          path: /{proxy+}
+          method: ANY
+          cors: true
+      - http:
+          path: /
+          method: ANY
+          cors: true
+
+plugins:
+  - serverless-offline

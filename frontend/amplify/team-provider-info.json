@@ -1,0 +1,23 @@
+{
+  "production": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-heartguard-production-72ced-authRole",
+      "UnauthRoleArn": "arn:aws:iam::976193236457:role/amplify-heartguard-production-72ced-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::976193236457:role/amplify-heartguard-production-72ced-authRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-heartguard-production-72ced-deployment",
+      "UnauthRoleName": "amplify-heartguard-production-72ced-unauthRole",
+      "StackName": "amplify-heartguard-production-72ced",
+      "StackId": "arn:aws:cloudformation:us-east-1:976193236457:stack/amplify-heartguard-production-72ced/3fca1740-4d4f-11f1-acdd-0eafa6b49967",
+      "AmplifyAppId": "d2gvxpy6hrg8he"
+    },
+    "categories": {
+      "hosting": {
+        "amplifyhosting": {
+          "appId": "d2gvxpy6hrg8he",
+          "type": "manual"
+        }
+      }
+    }
+  }
+}

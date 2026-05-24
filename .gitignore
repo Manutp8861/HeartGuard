@@ -1,0 +1,61 @@
+# Environment files — never commit these
+backend/.env
+backend/.env.local
+frontend/.env
+frontend/.env.local
+ml-service/.env
+
+# Dependencies — too large to commit
+backend/node_modules/
+frontend/node_modules/
+ml-service/venv/
+ml-service/env/
+
+# ML model binary files
+ml-service/model/*.pkl
+
+# Build output
+frontend/dist/
+frontend/build/
+backend/dist/
+
+# Python cache
+ml-service/__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Android build files
+android-app/.gradle/
+android-app/.idea/
+android-app/local.properties
+android-app/build/
+android-app/app/build/
+android-app/*.iml
+android-app/.DS_Store
+android-app/captures/
+android-app/.externalNativeBuild/
+android-app/.cxx/
+
+# AWS Serverless deployment
+backend/.serverless/
+.serverless/
+
+# AWS Amplify
+frontend/amplify/#current-cloud-backend/
+frontend/amplify/backend/awscloudformation/build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
